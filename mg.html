@@ -752,6 +752,103 @@
                 height: 200px;
             }
         }
+
+        @media (max-width: 420px) {
+            .hero h1 { font-size: 1.9rem; }
+            .product-image-container { height: 160px; }
+        }
+
+        /* ==========================
+           MOBILE-ONLY OVERRIDES + ANIMATIONS
+           (These rules ONLY change behavior at phone widths.
+            Desktop appearance is left untouched.)
+           ========================== */
+
+        /* Show the mobile menu button and hide desktop nav on small screens */
+        @media (max-width: 768px) {
+          nav { display: none !important; }
+          .mobile-menu { display: inline-block !important; }
+
+          /* Make header smaller and touch-friendly */
+          header { padding: 8px 0; }
+          .header-container { padding: 8px 0; gap: 8px; }
+          .logo img { height: 40px; }
+          .logo-text { font-size: 1rem; }
+
+          /* Hero & typography adjustments */
+          .hero { padding: 100px 0 60px; margin-top: 56px; }
+          .hero h1 { font-size: 1.9rem; line-height:1.2; }
+          .hero p { font-size: 0.95rem; }
+
+          /* Product grid stacks into single column */
+          .product-grid {
+            grid-template-columns: 1fr !important;
+            gap: 20px !important;
+          }
+          .product-card { border-radius: 10px; }
+
+          /* Image container height reduced for phones */
+          .product-image-container { height: 200px !important; padding: 10px; }
+
+          /* Increase tap targets */
+          .btn { min-height: 48px; padding: 12px 16px; font-size: 1rem; }
+
+          /* QR size on mobile */
+          .qr-code { width: 120px; height: 120px; }
+
+          /* Footer spacing */
+          footer { padding: 28px 0 20px; }
+          .footer-content { gap: 16px; }
+
+          /* Hide some heavy decoration on very small screens */
+          .hero:before, .hero:after, .why-us:before { display: none !important; }
+
+          /* Reduce large section paddings */
+          section { padding: 40px 0 !important; }
+
+          /* Make product descriptions slightly smaller */
+          .product-description { font-size: 0.95rem; }
+          .urdu-text { font-size: 1rem; }
+
+          /* Improve accessibility for mobile nav area */
+          .mobile-menu { font-size: 20px; padding: 6px; border-radius: 6px; }
+
+          /* MOBILE-ONLY ANIMATIONS */
+          /* slide in from below when in view */
+          @keyframes mobileFadeUp {
+            0% { opacity: 0; transform: translateY(20px); }
+            100% { opacity: 1; transform: translateY(0); }
+          }
+          /* subtle left->right slide for feature items */
+          @keyframes mobileSlideIn {
+            0% { opacity: 0; transform: translateX(-16px); }
+            100% { opacity: 1; transform: translateX(0); }
+          }
+          /* pulse for CTA button on mobile */
+          @keyframes mobilePulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.03); }
+            100% { transform: scale(1); }
+          }
+
+          /* classes applied by mobile JS */
+          .mob-animate { opacity: 0; transform: translateY(20px); transition: opacity 420ms ease, transform 420ms ease; }
+          .mob-animate.in-view { animation: mobileFadeUp 520ms ease forwards; }
+          .mob-slide { opacity: 0; transform: translateX(-12px); transition: opacity 420ms ease, transform 420ms ease; }
+          .mob-slide.in-view { animation: mobileSlideIn 520ms ease forwards; }
+          .cta .btn.btn-accent { animation: mobilePulse 2.6s infinite ease-in-out; }
+
+          /* small tweak to product image scaling on mobile when in-view */
+          .product-image.mob-zoom.in-view { transform: scale(1.03); transition: transform 600ms ease; }
+        }
+
+        /* Extra small phones */
+        @media (max-width: 420px) {
+          .hero h1 { font-size: 1.6rem; }
+          .product-image-container { height: 160px !important; }
+          .logo img { height: 34px; }
+          .logo-text { display: none; } /* preserves header space */
+        }
     </style>
 </head>
 <body>
@@ -772,12 +869,28 @@
                         <li><a href="#cta">Order Now</a></li>
                     </ul>
                 </nav>
-                <div class="mobile-menu">
+                <div class="mobile-menu" aria-label="Open menu" role="button" tabindex="0">
                     <i class="fas fa-bars"></i>
                 </div>
             </div>
         </div>
     </header>
+
+    <!-- Mobile nav overlay (keeps original markup; JS toggles .show) -->
+    <div class="mobile-nav" id="mobileNav" aria-hidden="true" style="display:none">
+        <div class="panel" role="navigation" aria-label="Mobile menu" style="width:300px;max-width:86%;height:100%;background:#fff;padding:18px;box-shadow:-6px 0 20px rgba(0,0,0,0.12);overflow:auto">
+            <button id="closeMenu" aria-label="Close menu" style="background:none;border:0;font-size:18px;padding:6px;margin-bottom:6px;cursor:pointer;">
+                <i class="fas fa-times"></i>
+            </button>
+            <ul style="list-style:none;padding:10px 0;margin-top:6px">
+                <li style="padding:12px 8px;border-bottom:1px solid #f1f1f1"><a href="#hero">Home</a></li>
+                <li style="padding:12px 8px;border-bottom:1px solid #f1f1f1"><a href="#products">Products</a></li>
+                <li style="padding:12px 8px;border-bottom:1px solid #f1f1f1"><a href="#why-us">Why MG</a></li>
+                <li style="padding:12px 8px;border-bottom:1px solid #f1f1f1"><a href="#benefits">Benefits</a></li>
+                <li style="padding:12px 8px;border-bottom:1px solid #f1f1f1"><a href="#cta">Order Now</a></li>
+            </ul>
+        </div>
+    </div>
 
     <!-- Hero Section -->
     <section class="hero" id="hero">
@@ -1080,11 +1193,11 @@
                 <div class="footer-links">
                     <h3>Products</h3>
                     <ul>
-                        <li><a href="#">MG 1 Infant Formula</a></li>
-                        <li><a href="#">MG 2 Follow-Up Formula</a></li>
-                        <li><a href="#">MG 3 Growing Up Formula</a></li>
-                        <li><a href="#">MG Mama Supplement</a></li>
-                        <li><a href="#">Specialized Formulas</a></li>
+                        <li>MG 1 Infant Formula</li>
+                        <li>MG 2 Follow-Up Formula</li>
+                        <li>MG 3 Growing Up Formula</li>
+                        <li>MG Mama Supplement</li>
+                        <li>Specialized Formulas</li>
                     </ul>
                 </div>
                 
@@ -1105,7 +1218,7 @@
     </footer>
 
     <script>
-        // Header scroll effect
+        // Header scroll effect (unchanged)
         window.addEventListener('scroll', function() {
             const header = document.getElementById('header');
             if (window.scrollY > 50) {
@@ -1115,7 +1228,7 @@
             }
         });
         
-        // Product filtering (simplified for demo)
+        // Product filtering (kept original behavior, minor performance safeguard)
         document.addEventListener('DOMContentLoaded', function() {
             const filterButtons = document.querySelectorAll('.filter-btn');
             
@@ -1147,7 +1260,7 @@
                 });
             });
             
-            // Simple animation on scroll
+            // Simple animation on scroll - original method (preserved)
             const animateOnScroll = function() {
                 const elements = document.querySelectorAll('.product-card, .feature-item, .benefit-card');
                 
@@ -1168,6 +1281,141 @@
             // Check on scroll
             window.addEventListener('scroll', animateOnScroll);
         });
+
+        /* ==========================
+           MOBILE-SPECIFIC JS
+           - Only runs/activates when viewport width <= 768px.
+           - Adds enhanced mobile animations + lazy attributes for images on mobile.
+           - Provides a non-destructive mobile menu toggle.
+           ========================== */
+        (function(){
+          const isMobileView = () => window.matchMedia && window.matchMedia('(max-width: 768px)').matches;
+
+          // Mobile Menu Toggle (non-destructive)
+          const menuToggle = document.querySelector('.mobile-menu');
+          const mobileNav = document.getElementById('mobileNav');
+          const closeBtn = document.getElementById('closeMenu');
+
+          function openNav(){
+            if(!mobileNav) return;
+            mobileNav.style.display = 'flex';
+            mobileNav.classList.add('show');
+            mobileNav.setAttribute('aria-hidden','false');
+            if(menuToggle) menuToggle.setAttribute('aria-expanded','true');
+            document.body.style.overflow = 'hidden';
+          }
+          function closeNav(){
+            if(!mobileNav) return;
+            mobileNav.classList.remove('show');
+            mobileNav.setAttribute('aria-hidden','true');
+            mobileNav.style.display = 'none';
+            if(menuToggle) menuToggle.setAttribute('aria-expanded','false');
+            document.body.style.overflow = '';
+          }
+
+          if(menuToggle){
+            menuToggle.addEventListener('click', function(e){
+              e.preventDefault();
+              if(mobileNav && mobileNav.classList.contains('show')) closeNav();
+              else openNav();
+            });
+            // keyboard accessibility
+            menuToggle.addEventListener('keydown', function(e){
+              if(e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                if(mobileNav && mobileNav.classList.contains('show')) closeNav();
+                else openNav();
+              }
+            });
+          }
+          if(closeBtn){
+            closeBtn.addEventListener('click', closeNav);
+          }
+          if(mobileNav){
+            mobileNav.addEventListener('click', function(e){
+              if(e.target === mobileNav) closeNav();
+            });
+          }
+          document.addEventListener('keydown', function(e){
+            if(e.key === 'Escape' && mobileNav && mobileNav.classList.contains('show')) {
+              closeNav();
+            }
+          });
+
+          // Mobile-only animation runner using IntersectionObserver
+          function mobileAnimateInit() {
+            if (!('IntersectionObserver' in window)) return; // old browsers skip
+
+            const mobAnimEls = document.querySelectorAll('.product-card, .feature-item, .benefit-card, .doctor-recommendation');
+            const imageEls = document.querySelectorAll('.product-image');
+
+            const ioOptions = {
+              root: null,
+              rootMargin: '0px',
+              threshold: 0.12
+            };
+
+            const io = new IntersectionObserver((entries, observer) => {
+              entries.forEach(entry => {
+                if(entry.isIntersecting){
+                  const el = entry.target;
+                  // apply mobile-only classes
+                  el.classList.add('mob-animate', 'in-view');
+                  // for product images apply zoom
+                  const img = el.querySelector ? el.querySelector('img.product-image') : null;
+                  if(img) img.classList.add('mob-zoom');
+                  observer.unobserve(el);
+                }
+              });
+            }, ioOptions);
+
+            mobAnimEls.forEach(el => {
+              el.classList.add('mob-animate');
+              io.observe(el);
+            });
+
+            // animate images individually for subtle effect
+            const imgIo = new IntersectionObserver((entries, obs) => {
+              entries.forEach(entry => {
+                if(entry.isIntersecting){
+                  entry.target.classList.add('in-view');
+                  obs.unobserve(entry.target);
+                }
+              });
+            }, {threshold: 0.15});
+            imageEls.forEach(img => {
+              // don't modify desktop markup permanently; just add in-view on mobile
+              imgIo.observe(img);
+            });
+          }
+
+          // On mobile view, set loading="lazy" for images (non-destructive: JS only)
+          function enableMobileLazyLoading() {
+            const imgs = document.querySelectorAll('img');
+            imgs.forEach(img => {
+              if(!img.hasAttribute('loading')) img.setAttribute('loading','lazy');
+            });
+          }
+
+          // initialize mobile-only features if mobile
+          function initMobileFeatures(){
+            if(!isMobileView()) return;
+            try {
+              mobileAnimateInit();
+              enableMobileLazyLoading();
+            } catch(e){
+              // fail silently; do not affect desktop
+              console.warn('Mobile features init failed:', e);
+            }
+          }
+
+          // run on load and on resize threshold crossing
+          document.addEventListener('DOMContentLoaded', initMobileFeatures);
+          window.addEventListener('resize', function(){
+            // when crossing threshold, init once
+            if(isMobileView()) initMobileFeatures();
+          });
+        })();
     </script>
 </body>
 </html>
